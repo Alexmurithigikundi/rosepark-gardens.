@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rosepark Gardens &amp; Hotel | Kutus</title>
+<meta name="description" content="Rosepark Gardens and Hotel in Kutus, Kenya: restaurant dining, garden events, accommodation and entertainment. Open 24 hours.">
+<link rel="icon" href="images/rosepark-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--green:#176B38;--dark:#0B3821;--lg:#EAF3EB;--gold:#C9A34A;--cream:#FAFAF6;--text:#333;--muted:#666;--gg:linear-gradient(135deg,#e6c872,#C9A34A 55%,#a8832f);--sh:0 12px 40px rgba(11,56,33,.14)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;color:var(--text);background:#fff;-webkit-font-smoothing:antialiased}
+a{text-decoration:none}
+section{scroll-margin-top:90px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.container{width:86%;max-width:1200px;margin:auto}
+.btn{display:inline-block;background:var(--green);color:#fff;padding:15px 30px;border-radius:50px;font-size:12px;font-weight:700;letter-spacing:1px;transition:.3s;border:0;cursor:pointer;font-family:inherit;box-shadow:0 8px 22px rgba(23,107,56,.28)}
+.btn:hover{background:var(--dark);transform:translateY(-3px)}
+.btn-gold{background:var(--gg);color:var(--dark);box-shadow:0 8px 22px rgba(201,163,74,.4)}
+.btn-gold:hover{background:var(--gg);filter:brightness(1.08)}
+.btn-outline{background:transparent;border:1.5px solid var(--gold);color:#fff;box-shadow:none}
+.btn-outline:hover{background:var(--gold);color:var(--dark)}
+/* header */
+header{position:fixed;top:0;width:100%;z-index:100;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:3px solid var(--gold);transition:box-shadow .3s}
+header.scrolled{box-shadow:0 8px 30px rgba(0,0,0,.12)}
+.nav-container{width:90%;max-width:1300px;margin:auto;min-height:84px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand-logo{height:66px;width:auto;display:block}
+nav{display:flex;align-items:center;gap:24px}
+nav a{color:var(--dark);font-size:12.5px;font-weight:600;position:relative;padding:6px 0;transition:.3s}
+nav a:not(.nav-book)::after{content:'';position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--gold);transition:width .3s}
+nav a:not(.nav-book):hover::after{width:100%}
+nav a:hover{color:var(--green)}
+.nav-book{background:var(--gg);color:var(--dark)!important;padding:12px 20px;border-radius:50px;font-weight:800;box-shadow:0 6px 18px rgba(201,163,74,.45)}
+.menu-toggle{display:none;background:var(--dark);color:#fff;border:0;width:46px;height:46px;border-radius:10px;font-size:26px;cursor:pointer;line-height:1}
+/* hero */
+.hero{min-height:100vh;display:flex;align-items:center;padding:150px 9% 140px;color:#fff;background:linear-gradient(100deg,rgba(4,36,20,.92),rgba(4,36,20,.62) 55%,rgba(4,36,20,.25)),url('images/hero-main.jpg') center/cover}
+.hero-content{max-width:720px}
+.hero-content>*{animation:fadeUp .9s both}
+.hero-content>:nth-child(2){animation-delay:.15s}.hero-content>:nth-child(3){animation-delay:.3s}.hero-content>:nth-child(4){animation-delay:.45s}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+.hero-tag{display:inline-block;padding:8px 18px;border:1px solid rgba(201,163,74,.6);border-radius:50px;background:rgba(0,0,0,.25);color:var(--gold);letter-spacing:4px;font-size:11px;font-weight:700;margin-bottom:25px}
+.hero h1{font:600 clamp(48px,8vw,90px)/1.08 'Playfair Display',serif;margin-bottom:25px;text-shadow:0 6px 30px rgba(0,0,0,.45)}
+.hero h1 span{background:var(--gg);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{max-width:520px;line-height:1.9;color:#eee;font-size:15px;margin-bottom:32px}
+.hero-buttons{display:flex;flex-wrap:wrap;gap:14px}
+/* quick info */
+.quick-info{position:relative;z-index:5}
+.quick-grid{margin-top:-65px;padding:34px 20px;border-radius:14px;background:linear-gradient(135deg,#0B3821,#145a33);box-shadow:var(--sh);border-top:3px solid var(--gold);display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}
+.quick-item{color:#fff;position:relative}
+.quick-item+.quick-item::before{content:'';position:absolute;left:-10px;top:15%;height:70%;width:1px;background:rgba(255,255,255,.18)}
+.quick-item strong{display:block;font:32px 'Playfair Display',serif;color:var(--gold);margin-bottom:7px}
+.quick-item small{color:#ddd;font-size:11px;letter-spacing:1px}
+/* sections */
+.section{padding:100px 0}
+.section-heading{text-align:center;max-width:680px;margin:0 auto 55px}
+.section-heading span{display:inline-block;padding:6px 16px;background:var(--lg);border-radius:50px;color:var(--green);font-size:11px;letter-spacing:4px;font-weight:800}
+.section-heading h2{font:600 clamp(34px,5vw,50px) 'Playfair Display',serif;color:var(--dark);margin:17px 0}
+.section-heading h2::after{content:'';display:block;width:70px;height:3px;margin:18px auto 0;background:var(--gg);border-radius:3px}
+.section-heading p{color:var(--muted);line-height:1.9;font-size:14px}
+.about{background:var(--cream);padding-top:120px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.two img{width:100%;height:430px;object-fit:cover;border-radius:14px;box-shadow:var(--sh)}
+.about-image{position:relative}
+.about-image::before{content:'';position:absolute;inset:18px -18px -18px 18px;border:2px solid var(--gold);border-radius:14px;z-index:-1}
+.kicker{color:var(--green);letter-spacing:3px;font-size:11px;font-weight:800}
+.two h2,.two h3{font:600 42px 'Playfair Display',serif;color:var(--dark);margin:18px 0}
+.two p{color:var(--muted);line-height:2;font-size:14px;margin-bottom:18px}
+.tag{display:inline-block;padding:12px 20px;background:var(--lg);color:var(--green);font-weight:700;margin:6px 0 24px;border-left:3px solid var(--gold)}
+/* menu */
+.menu{background:var(--cream)}
+.menu-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px}
+.menu-card{background:#fff;border-radius:14px;padding:32px 30px;box-shadow:0 8px 30px rgba(0,0,0,.07);border-top:4px solid var(--gold)}
+.menu-card h3{font:600 26px 'Playfair Display',serif;color:var(--green);margin-bottom:6px}
+.menu-card small{display:block;color:var(--muted);font-size:12px;line-height:1.6;margin-bottom:12px}
+.menu-list{list-style:none}
+.menu-list li{display:flex;align-items:baseline;gap:8px;padding:8px 0;font-size:14px}
+.menu-list li i{flex:1;border-bottom:2px dotted #cfd8d0;transform:translateY(-4px)}
+.menu-list li b{color:var(--green);font-weight:800;white-space:nowrap}
+.menu-note{text-align:center;color:var(--muted);font-size:13px;margin-top:28px}
+/* hire */
+.event-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:25px}
+.event-card{height:330px;position:relative;overflow:hidden;border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.12)}
+.event-card img{width:100%;height:100%;object-fit:cover;transition:.5s}
+.event-card:hover img{transform:scale(1.08)}
+.event-overlay{position:absolute;inset:0;padding:30px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;background:linear-gradient(transparent 30%,rgba(0,35,15,.92))}
+.event-overlay h3{font:600 32px 'Playfair Display',serif;margin:8px 0}
+.event-overlay p{color:#eee;font-size:13px;line-height:1.7}
+.hire-note{margin-top:40px;text-align:center}
+.hire-note p{color:var(--muted);font-size:14px;margin-bottom:20px}
+/* rooms */
+.rooms{background:var(--lg)}
+.price-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:22px;margin:0 0 20px}
+.price-card{background:linear-gradient(180deg,#fff,var(--lg));padding:30px 20px;border-top:4px solid var(--gold);border-radius:14px;box-shadow:0 8px 26px rgba(0,0,0,.07);transition:transform .3s}
+.price-card:hover{transform:translateY(-6px)}
+.price-card span{font-size:11px;color:var(--green);font-weight:700;letter-spacing:1px}
+.price-card h4{font:700 32px 'Playfair Display',serif;color:var(--green);margin:12px 0}
+.price-card p{color:var(--muted);font-size:12px;line-height:1.7}
+.room-note{background:var(--dark);color:#fff;padding:22px 25px;line-height:1.8;font-size:13px;border-left:4px solid var(--gold);border-radius:14px}
+.rooms .two p{margin-bottom:22px}
+/* gallery */
+.premises-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:25px}
+.premises-item{position:relative;height:280px;overflow:hidden;border-radius:14px}
+.premises-item img{width:100%;height:100%;object-fit:cover;transition:.5s}
+.premises-item:hover img{transform:scale(1.07)}
+/* booking */
+.booking{background:linear-gradient(180deg,#fff,var(--lg))}
+.booking-form{max-width:860px;margin:auto;background:#fff;padding:40px;border-radius:16px;box-shadow:var(--sh);border-top:4px solid var(--gold);display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.full{grid-column:1/-1}
+.field label{display:block;font-size:11px;font-weight:800;letter-spacing:1px;color:var(--green);margin-bottom:8px;text-transform:uppercase}
+.field input,.field select,.field textarea{width:100%;padding:14px 16px;border:1.5px solid #dfe6e0;border-radius:10px;font:14px 'DM Sans',sans-serif;color:var(--text);background:#fafcfa}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 4px rgba(23,107,56,.12);background:#fff}
+/* contact */
+.contact{background:var(--cream)}
+.contact-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.contact-card{background:#fff;text-align:center;padding:35px 18px;border-bottom:3px solid var(--gold);border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.07);transition:.3s}
+.contact-card:hover{transform:translateY(-5px)}
+.icon{width:70px;height:70px;margin:0 auto 17px;border-radius:50%;background:var(--lg);display:flex;align-items:center;justify-content:center;font-size:30px}
+.contact-card h3{font:23px 'Playfair Display',serif;color:var(--green);margin-bottom:12px}
+.contact-card p{color:var(--muted);font-size:13px;line-height:1.8;margin-bottom:18px;overflow-wrap:anywhere}
+.contact-card a{color:var(--green);font-size:11px;font-weight:800}
+.map-section{margin-top:50px;display:grid;grid-template-columns:1fr 1.3fr;gap:35px;align-items:center;padding:30px;background:#fff;border-radius:14px;box-shadow:var(--sh)}
+.map-section h3{font:35px 'Playfair Display',serif;color:var(--dark);margin-bottom:15px}
+.map-section p{color:var(--muted);line-height:1.9;margin-bottom:20px;font-size:14px}
+.map-frame{width:100%;height:320px;border:0;border-radius:12px}
+/* footer */
+footer{background:radial-gradient(circle at top,#145a33,#0B3821 70%);color:#fff;text-align:center;padding:55px 7% 25px;border-top:3px solid var(--gold)}
+.footer-tag{color:var(--gold);font-size:11px;letter-spacing:4px;margin:12px 0 25px}
+.footer-social{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-bottom:28px}
+.footer-social a{color:#fff;font-size:13px;font-weight:700;padding:11px 22px;border:1px solid rgba(201,163,74,.6);border-radius:50px;transition:.3s}
+.footer-social a:hover{background:var(--gg);color:var(--dark);transform:translateY(-3px)}
+.footer-links{display:flex;justify-content:center;flex-wrap:wrap;gap:20px;margin-bottom:25px}
+.footer-links a{color:#fff;font-size:12px}.footer-links a:hover{color:var(--gold)}
+footer p{color:#ccc;font-size:12px;line-height:2}
+.whatsapp{position:fixed;right:24px;bottom:24px;z-index:200;width:62px;height:62px;border-radius:50%;background:#25D366;color:#fff;display:flex;align-items:center;justify-content:center;font-size:28px;box-shadow:0 8px 24px rgba(37,211,102,.5);transition:transform .3s}
+.whatsapp:hover{transform:scale(1.1)}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s ease}
+.reveal.show{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.hero-content>*{animation:none}html{scroll-behavior:auto}}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:25px}
+.card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,.08);transition:.3s}
+.card:hover{transform:translateY(-7px)}
+.card img{width:100%;height:250px;object-fit:cover;transition:transform .6s}.card:hover img{transform:scale(1.07)}
+.card-content{padding:25px}
+.card-content h3{font:24px 'Playfair Display',serif;color:var(--green);margin-bottom:12px}
+.card-content p{color:var(--muted);font-size:13px;line-height:1.8}
+.restaurant-banner{background:linear-gradient(135deg,#0B3821,#176B38);color:#fff;padding:45px;margin-top:50px;display:flex;align-items:center;justify-content:space-between;gap:25px;border-left:5px solid var(--gold);border-radius:14px;box-shadow:var(--sh)}
+.restaurant-banner h3{font:32px 'Playfair Display',serif;margin:12px 0}
+.restaurant-banner p{color:#ddd;font-size:13px;line-height:1.8}
+.event-overlay span{color:var(--gold);font-size:10px;letter-spacing:3px}
+.garden{background:linear-gradient(180deg,var(--lg),#fff)}
+.garden-price{font:600 40px 'Playfair Display',serif;background:var(--gg);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;margin:20px 0}
+.garden-price small{font:13px 'DM Sans',sans-serif;-webkit-text-fill-color:var(--muted)}
+.premises-item span{position:absolute;left:0;right:0;bottom:0;padding:18px 20px;color:#fff;font:20px 'Playfair Display',serif;background:linear-gradient(transparent,rgba(0,35,15,.9))}
+.entertainment{background:radial-gradient(circle at top right,#145a33,#0B3821 60%)}
+.entertainment .section-heading h2{color:#fff}.entertainment .section-heading p{color:#ccc}
+.entertainment .section-heading span{background:rgba(201,163,74,.15);color:var(--gold)}
+.entertainment .card{background:#12472B;box-shadow:none;border-bottom:2px solid var(--gold)}
+.entertainment .card-content h3{color:var(--gold)}.entertainment .card-content p{color:#ddd}
+.footer-brand{font:32px 'Playfair Display',serif;color:#fff}
+.footer-social{display:block}
+.footer-social p{color:var(--gold);font-size:11px;letter-spacing:4px;text-transform:uppercase;margin-bottom:14px}
+.footer-social div{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+.footer-social a{display:inline-flex;align-items:center;gap:10px}
+.whatsapp::before{content:'';position:absolute;inset:0;border-radius:50%;background:#25D366;z-index:-1;animation:pulse 2s infinite}
+@keyframes pulse{0%{transform:scale(1);opacity:.6}100%{transform:scale(1.8);opacity:0}}
+.wa-tip{position:absolute;right:76px;background:#fff;color:var(--dark);padding:8px 14px;border-radius:8px;font-size:12px;font-weight:700;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.15);opacity:0;transform:translateX(8px);transition:.3s;pointer-events:none}
+.whatsapp:hover .wa-tip{opacity:1;transform:none}
+@media(max-width:700px){.wa-tip{display:none}}
+@media(prefers-reduced-motion:reduce){.whatsapp::before{animation:none}}
+/* responsive */
+@media(max-width:1000px){
+.nav-container{min-height:76px}.brand-logo{height:56px}.menu-toggle{display:block}
+nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;padding:10px 6% 24px;background:rgba(255,255,255,.98);box-shadow:0 20px 30px rgba(0,0,0,.15);border-bottom:3px solid var(--gold)}
+nav.open{display:flex}
+nav a{font-size:15px;padding:14px 4px;border-bottom:1px solid #eee}
+nav a::after{display:none!important}
+.nav-book{text-align:center;margin-top:16px;padding:14px;border-bottom:0!important}
+.two{grid-template-columns:1fr;gap:34px}.about-image::before{display:none}
+.contact-grid{grid-template-columns:repeat(2,1fr)}.premises-grid{grid-template-columns:repeat(2,1fr)}.cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){
+.hero{padding:140px 7% 120px;min-height:90vh}.hero h1{font-size:50px}
+.section{padding:75px 0}.two img{height:280px}.two h2,.two h3{font-size:34px}
+.quick-grid{grid-template-columns:repeat(2,1fr);margin-top:-50px;gap:26px 10px}.quick-item+.quick-item::before{display:none}
+.menu-grid,.event-grid,.contact-grid,.premises-grid,.map-section,.cards{grid-template-columns:1fr}.restaurant-banner{flex-direction:column;align-items:flex-start;padding:30px 22px}
+.menu-card{padding:26px 20px}.event-card{height:280px}.price-grid{gap:12px}.price-card{padding:22px 13px}.price-card h4{font-size:25px}
+.booking-form{grid-template-columns:1fr;padding:26px 20px;gap:18px}.map-section{padding:20px}.map-frame{height:270px}
+.whatsapp{width:56px;height:56px;right:16px;bottom:16px}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="nav-container">
+<a href="#home"><img src="images/rosepark-logo.png" alt="Rosepark Gardens" class="brand-logo"></a>
+<button class="menu-toggle" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+<nav>
+<a href="#home">Home</a><a href="#about">About</a><a href="#restaurant">Restaurant</a><a href="#menu">Menu</a><a href="#events">Events</a><a href="#rooms">Rooms</a><a href="#garden">Garden</a><a href="#entertainment">Entertainment</a><a href="#contact">Contact</a>
+<a href="#book" class="nav-book">BOOK NOW</a>
+</nav>
+</div>
+</header>
+
+<section class="hero" id="home">
+<div class="hero-content">
+<div class="hero-tag">WELCOME TO ROSEPARK GARDENS &amp; HOTEL</div>
+<h1>Nature Meets<br><span>Elegance.</span></h1>
+<p>A destination for beautiful moments, exceptional dining, memorable celebrations and comfortable stays. Discover the Rosepark experience in Kutus.</p>
+<div class="hero-buttons">
+<a href="#rooms" class="btn btn-gold">EXPLORE ACCOMMODATION</a>
+<a href="#contact" class="btn btn-outline">CONTACT US</a>
+</div>
+</div>
+</section>
+
+<section class="quick-info">
+<div class="container quick-grid">
+<div class="quick-item"><strong>24/7</strong><small>OPEN 24 HOURS</small></div>
+<div class="quick-item"><strong>20</strong><small>ACCOMMODATION ROOMS</small></div>
+<div class="quick-item"><strong>2019</strong><small>ESTABLISHED</small></div>
+<div class="quick-item"><strong>Kutus</strong><small>OUR LOCATION</small></div>
+</div>
+</section>
+
+<section class="section about" id="about">
+<div class="container two">
+<div class="about-image"><img src="images/gallery-1.jpg" alt="Rosepark Gardens"></div>
+<div>
+<span class="kicker">OUR STORY</span>
+<h2>Where Nature Meets Hospitality.</h2>
+<p>Welcome to Rosepark Gardens and Hotel, a destination in Kutus created around relaxation, hospitality and memorable experiences.</p>
+<p>Since 2019, our vision has been to provide a place where guests can enjoy dining, celebrations, accommodation and entertainment. We are open 24 hours.</p>
+<div class="tag">PROUDLY ESTABLISHED IN 2019</div><br>
+<a href="#contact" class="btn">GET IN TOUCH</a>
+</div>
+</div>
+</section>
+
+<section class="section restaurant" id="restaurant">
+<div class="container">
+<div class="section-heading"><span>THE DINING EXPERIENCE</span><h2>Good Food. Beautiful Moments.</h2><p>Enjoy a dining experience at Rosepark Gardens with our à la carte menu.</p></div>
+<div class="cards">
+<div class="card"><img src="images/restaurant-1.jpg" alt="Fresh meal"><div class="card-content"><h3>Fresh &amp; Delicious</h3><p>Discover delicious meals prepared for your enjoyment.</p></div></div>
+<div class="card"><img src="images/lunch-1.jpg" alt="Grilled food"><div class="card-content"><h3>Great Dining</h3><p>Make every meal a moment worth enjoying.</p></div></div>
+<div class="card"><img src="images/breakfast-1.jpg" alt="Restaurant food"><div class="card-content"><h3>À La Carte</h3><p>Choose from our menu and enjoy your dining experience.</p></div></div>
+</div>
+<div class="restaurant-banner"><div><h3>Good Food, Great Company.</h3><p>Visit Rosepark Gardens and enjoy the experience.</p></div><a href="#" class="btn btn-gold wa-link" data-message="about your restaurant and menu.">ENQUIRE NOW</a></div>
+</div>
+</section>
+
+<section class="section menu" id="menu">
+<div class="container">
+<div class="section-heading">
+<span>OUR MENU</span>
+<h2>Good Food, Great Flavours.</h2>
+<p>Prices are in Kenya shillings (KSh).</p>
+</div>
+<div class="menu-grid" id="menuGrid"></div>
+<p class="menu-note">Tell us how you would like your food cooked, such as well done, medium, spicy or mild.</p>
+<div style="text-align:center;margin-top:25px"><a href="#" class="btn btn-gold wa-link" data-message="about your menu.">ASK ON WHATSAPP</a></div>
+</div>
+</section>
+
+<section class="section events" id="events">
+<div class="container">
+<div class="section-heading"><span>CELEBRATE WITH US</span><h2>Make Every Occasion Special.</h2><p>Bring people together and create unforgettable memories at Rosepark Gardens. We help with event setup, and security is free.</p></div>
+<div class="event-grid">
+<div class="event-card"><img src="images/event-1.jpg" alt="Wedding celebration"><div class="event-overlay"><span>LOVE &amp; CELEBRATION</span><h3>Weddings</h3><p>Celebrate your beautiful beginning.</p></div></div>
+<div class="event-card"><img src="images/event2.jpg" alt="Birthday and bonfire celebration"><div class="event-overlay"><span>PARTIES &amp; GATHERINGS</span><h3>Birthdays &amp; Parties</h3><p>Celebrate special moments with family and friends.</p></div></div>
+<div class="event-card"><img src="images/conference-1.jpg" alt="Conference and meetings"><div class="event-overlay"><span>MEETINGS &amp; TEAMS</span><h3>Conferences &amp; Meetings</h3><p>A calm, green setting for your next meeting.</p></div></div>
+<div class="event-card"><img src="images/gallery-2.jpg" alt="Garden gathering"><div class="event-overlay"><span>PICNICS &amp; PHOTOSHOOTS</span><h3>Garden Events</h3><p>Enjoy open-air events surrounded by nature.</p></div></div>
+</div>
+<div class="hire-note"><p>Event prices are negotiable and depend on your event. Tell us the date and number of guests and we will give you a quote.</p><a href="#" class="btn wa-link" data-message="about booking an event.">BOOK AN EVENT</a></div>
+</div>
+</section>
+
+<section class="section rooms" id="rooms">
+<div class="container">
+<div class="section-heading"><span>STAY WITH US</span><h2>Comfortable Rooms.</h2><p>Rest well in our clean and comfortable accommodation rooms in Kutus.</p></div>
+<div class="two" style="margin-bottom:55px">
+<img src="images/accomodation-1.jpg" alt="Rosepark accommodation building">
+<div><span class="kicker">ACCOMMODATION</span><h3>20 Rooms To Relax In.</h3><p>Whether you are travelling, attending an event or just need a peaceful night, our rooms are ready for you.</p><a href="#" class="btn btn-gold wa-link" data-message="about booking a room.">BOOK A ROOM</a></div>
+</div>
+<div class="two">
+<div>
+<div class="price-grid">
+<div class="price-card"><span>ONE BED</span><h4>KSh 2,000</h4><p>Per night</p></div>
+<div class="price-card"><span>TWO BEDS</span><h4>KSh 3,500</h4><p>Per night</p></div>
+<div class="price-card"><span>ONE BED + BREAKFAST</span><h4>KSh 2,300</h4><p>Per night, with breakfast</p></div>
+</div>
+<div class="room-note">Every room has a private toilet, hot water, free Wi‑Fi and free security. All rooms are available 24 hours. An 80% deposit confirms your booking. Call or WhatsApp us to confirm availability.</div>
+</div>
+<img src="images/room-2.jpg" alt="Comfortable bedroom">
+</div>
+</div>
+</section>
+
+<section class="section garden" id="garden">
+<div class="container two">
+<img src="images/garden-1.jpg" alt="Rosepark garden">
+<div><span class="kicker">THE GARDEN</span><h3>A Garden Made For Moments.</h3><p>Our green open space is perfect for picnics, photo shoots, family days and outdoor celebrations.</p>
+<div class="garden-price">KSh 100 <small>per head</small></div>
+<a href="#" class="btn wa-link" data-message="about the garden.">ENQUIRE ABOUT THE GARDEN</a></div>
+</div>
+</section>
+
+<section class="section premises" id="premises">
+<div class="container">
+<div class="section-heading"><span>OUR PREMISES</span><h2>Come And See Rosepark.</h2><p>A look around our offices, entrance and parking in Kutus.</p></div>
+<div class="premises-grid">
+<div class="premises-item"><img src="images/office-1.jpg" alt="Rosepark office"><span>Our Offices</span></div>
+<div class="premises-item"><img src="images/room-1.jpg" alt="Rosepark entrance"><span>Entrance</span></div>
+<div class="premises-item"><img src="images/parking-1.jpg" alt="Rosepark parking"><span>Parking</span></div>
+</div>
+</div>
+</section>
+
+<section class="section entertainment" id="entertainment">
+<div class="container">
+<div class="section-heading"><span>FUN &amp; RELAXATION</span><h2>Entertainment.</h2><p>Unwind with good company, music and the open-air atmosphere.</p></div>
+<div class="cards">
+<div class="card"><img src="images/event2.jpg" alt="Bonfire evenings"><div class="card-content"><h3>Bonfire Evenings</h3><p>Warm up around the fire with friends and family.</p></div></div>
+<div class="card"><img src="images/garden-2.jpg" alt="Outdoor games"><div class="card-content"><h3>Open-Air Fun</h3><p>Plenty of space to relax, play and enjoy the outdoors.</p></div></div>
+<div class="card"><img src="images/restaurant-1.jpg" alt="Drinks and company"><div class="card-content"><h3>Good Company</h3><p>Meet, chat and enjoy great moments together.</p></div></div>
+</div>
+</div>
+</section>
+
+<section class="section booking" id="book">
+<div class="container">
+<div class="section-heading">
+<span>RESERVE</span>
+<h2>Book Your Stay Or Event.</h2>
+<p>Fill in the details and we will continue on WhatsApp. An 80% deposit confirms your booking.</p>
+</div>
+<form class="booking-form" id="bookingForm">
+<div class="field"><label for="b-name">Your name</label><input type="text" id="b-name" placeholder="e.g. Jane Wanjiru" required></div>
+<div class="field"><label for="b-phone">Phone number</label><input type="tel" id="b-phone" placeholder="e.g. 0712 345 678" required></div>
+<div class="field"><label for="b-service">I would like to book</label>
+<select id="b-service" required>
+<option value="a room">A room</option>
+<option value="an event (wedding, party)">An event (wedding, party)</option>
+<option value="a conference or meeting">A conference or meeting</option>
+<option value="a garden visit">A garden visit</option>
+<option value="a restaurant table">A restaurant table</option>
+</select></div>
+<div class="field"><label for="b-date">Date</label><input type="date" id="b-date" required></div>
+<div class="field"><label for="b-guests">Number of guests / rooms</label><input type="number" id="b-guests" min="1" placeholder="e.g. 2"></div>
+<div class="field"><label for="b-breakfast">Breakfast (rooms only)</label><select id="b-breakfast"><option value="">Not needed</option><option value="with breakfast">With breakfast</option><option value="without breakfast">Without breakfast</option></select></div>
+<div class="field full"><label for="b-message">Message (optional)</label><textarea id="b-message" rows="3" placeholder="Number of guests, or anything else we should know"></textarea></div>
+<div class="full" style="text-align:center"><button type="submit" class="btn btn-gold">SEND VIA WHATSAPP</button></div>
+</form>
+</div>
+</section>
+
+<section class="section contact" id="contact">
+<div class="container">
+<div class="section-heading">
+<span>GET IN TOUCH</span>
+<h2>Visit Or Contact Us.</h2>
+<p>We are open 24 hours. Reach out for rooms, tables and events.</p>
+</div>
+<div class="contact-grid">
+<div class="contact-card"><div class="icon">📞</div><h3>Call Us</h3><p>0720 145 237</p><a href="tel:+254720145237">CALL NOW</a></div>
+<div class="contact-card"><div class="icon">💬</div><h3>WhatsApp</h3><p>Chat with us for quick answers.</p><a href="#" class="wa-link" data-message=".">CHAT ON WHATSAPP</a></div>
+<div class="contact-card"><div class="icon">✉️</div><h3>Email</h3><p>Rosewchumbah@gmail.com</p><a href="mailto:Rosewchumbah@gmail.com">SEND EMAIL</a></div>
+<div class="contact-card"><div class="icon">📍</div><h3>Location</h3><p>Kutus, about 500 m from the junction on the Kutus–Kianyaga road.</p><a href="#map">VIEW MAP</a></div>
+</div>
+<div class="map-section" id="map">
+<div>
+<h3>Find Us In Kutus.</h3>
+<p>About 500 m from the junction on the Kutus–Kianyaga road.<br>Plus code: C8VM+27 Kutus</p>
+<a href="https://www.google.com/maps/search/?api=1&query=C8VM%2B27%20Kutus" target="_blank" rel="noopener" class="btn">OPEN IN GOOGLE MAPS</a>
+</div>
+<iframe class="map-frame" title="Map to Rosepark Gardens" src="https://www.google.com/maps?q=C8VM%2B27%20Kutus&output=embed" loading="lazy"></iframe>
+</div>
+</div>
+</section>
+
+<footer>
+<img src="images/rosepark-logo.png" alt="Rosepark Gardens" style="height:70px;width:auto;background:#fff;padding:4px 8px;border-radius:6px;margin-bottom:12px">
+<div class="footer-brand">Rosepark</div>
+<div class="footer-tag">GARDENS &amp; HOTEL</div>
+<div class="footer-social"><p>Find us on</p><div>
+<a href="https://www.tiktok.com/@rosepark.gardens" target="_blank" rel="noopener" aria-label="Rosepark Gardens on TikTok"><svg viewBox="0 0 448 512" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M448,209.91a210.06,210.06,0,0,1-122.77-39.25V349.38A162.55,162.55,0,1,1,185,188.31V278.2a74.62,74.62,0,1,0,52.23,71.18V0l88,0a121.18,121.18,0,0,0,1.86,22.17h0A122.18,122.18,0,0,0,381,102.39a121.43,121.43,0,0,0,67,20.14Z"/></svg><span>TikTok</span></a>
+<a href="https://www.facebook.com/search/pages/?q=Rosepark%20Gardens%20Kutus" target="_blank" rel="noopener" aria-label="Rosepark Gardens on Facebook"><svg viewBox="0 0 320 512" width="18" height="20" fill="currentColor" aria-hidden="true"><path d="M279.14 288l14.22-92.66h-88.91v-60.13c0-25.35 12.42-50.06 52.24-50.06h40.42V6.26S260.43 0 225.36 0c-73.22 0-121.08 44.38-121.08 124.72v70.62H22.89V288h81.39v224h100.17V288z"/></svg><span>Facebook</span></a>
+</div></div>
+<div class="footer-links"><a href="#home">Home</a><a href="#about">About</a><a href="#restaurant">Restaurant</a><a href="#menu">Menu</a><a href="#events">Events</a><a href="#rooms">Rooms</a><a href="#garden">Garden</a><a href="#book">Book</a><a href="#contact">Contact</a></div>
+<p>© <span id="yr"></span> Rosepark Gardens &amp; Hotel, Kutus. All rights reserved.</p>
+<p>Website by Alex Murithi, Website Designer</p>
+</footer>
+
+<a href="#" class="whatsapp wa-link" data-message="." aria-label="Chat with us on WhatsApp">
+<svg viewBox="0 0 448 512" width="32" height="32" fill="#fff" aria-hidden="true"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>
+<span class="wa-tip">Chat with us</span></a>
+
+<script>
+var WHATSAPP_NUMBER="254720145237";
+var HELLO="Hello Rosepark Gardens, I wanted to make an inquiry";
+function wa(s){return 'https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent(HELLO+(s&&s!=='.'?' '+s:'.'));}
+document.querySelectorAll('.wa-link').forEach(function(l){l.href=wa(l.getAttribute('data-message'));l.target='_blank';l.rel='noopener';});
+document.getElementById('yr').textContent=new Date().getFullYear();
+
+/* Menu (later: load from Firestore) */
+var MENU=[
+{t:'Foods',n:'Chicken: wet fry, dry fry, deep fried or roasted. Beef, pork and fish: wet or dry fry.',r:[['Chicken, full',2000],['Chicken, half',1000],['Chicken, quarter',500],['Beef, 1 kg',1100],['Beef, ½ kg',550],['Mbuzi (mutton), 1 kg',1300],['Mbuzi (mutton), ½ kg',650],['Pork, 1 kg',1300],['Pork, ½ kg',750],['Fish',700]]},
+{t:'Accompaniments',n:'Rice: plain, pilau or stir‑fried.',r:[['Chips',200],['Roast potatoes',200],['Sautéed potatoes',200],['Rice',200],['Eggs (2)',100],['Kachumbari',100],['Mukimo',280],['Chapati',100],['Samosa (2)',150],['Mandazi (2)',100],['Plantain',150]]},
+{t:'Buffet',n:'Price per person. Includes 3 starches, 2 proteins, 1 vegetable, fruit in season and mineral water.',r:[['10 to 50 guests',500],['51 to 100 guests',450],['101 to 300 guests',350]]},
+{t:'Drinks',n:'All teas and coffees are KSh 100.',r:[['Tea pot',100],['White coffee',100],['Black coffee',100],['Lemon tea',100],['Black tea',100],['Concoction (Dawa)',150]]}
+];
+document.getElementById('menuGrid').innerHTML=MENU.map(function(c){
+return '<div class="menu-card"><h3>'+c.t+'</h3><small>'+c.n+'</small><ul class="menu-list">'+c.r.map(function(x){return '<li><span>'+x[0]+'</span><i></i><b>KSh '+x[1].toLocaleString('en-KE')+'</b></li>';}).join('')+'</ul></div>';}).join('');
+
+/* Mobile menu */
+var tg=document.querySelector('.menu-toggle'),nv=document.querySelector('nav');
+tg.addEventListener('click',function(){var o=nv.classList.toggle('open');tg.setAttribute('aria-expanded',o);tg.innerHTML=o?'&times;':'&#9776;';});
+nv.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){nv.classList.remove('open');tg.innerHTML='&#9776;';});});
+window.addEventListener('scroll',function(){document.querySelector('header').classList.toggle('scrolled',window.scrollY>40);});
+
+/* Reveal on scroll */
+var items=document.querySelectorAll('.section-heading,.menu-card,.card,.restaurant-banner,.event-card,.price-card,.contact-card,.premises-item,.about-image,.two>div,.map-section');
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target);}});},{threshold:.12});items.forEach(function(el){el.classList.add('reveal');io.observe(el);});}
+
+/* Booking form -> WhatsApp */
+var bd=document.getElementById('b-date');bd.min=new Date().toISOString().split('T')[0];
+document.getElementById('bookingForm').addEventListener('submit',function(e){
+e.preventDefault();
+var v=function(i){return document.getElementById(i).value.trim();};
+var m=HELLO+' about booking '+v('b-service')+'.\nName: '+v('b-name')+'\nPhone: '+v('b-phone')+'\nDate: '+v('b-date')+(v('b-guests')?'\nGuests/Rooms: '+v('b-guests'):'')+(v('b-breakfast')?'\nRoom option: '+v('b-breakfast'):'')+(v('b-message')?'\nMessage: '+v('b-message'):'');
+window.open('https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent(m),'_blank');});
+</script>
+</body>
+</html>
