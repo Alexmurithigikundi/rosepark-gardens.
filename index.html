@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
 <style>
 :root{--green:#176B38;--dark:#0B3821;--lg:#EAF3EB;--gold:#C9A34A;--cream:#FAFAF6;--text:#333;--muted:#666;--gg:linear-gradient(135deg,#e6c872,#C9A34A 55%,#a8832f);--sh:0 12px 40px rgba(11,56,33,.14)}
 *{margin:0;padding:0;box-sizing:border-box}
@@ -25,7 +26,7 @@ section{scroll-margin-top:90px}
 .btn-gold:hover{background:var(--gg);filter:brightness(1.08)}
 .btn-outline{background:transparent;border:1.5px solid var(--gold);color:#fff;box-shadow:none}
 .btn-outline:hover{background:var(--gold);color:var(--dark)}
-/* header */
+
 header{position:fixed;top:0;width:100%;z-index:100;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:3px solid var(--gold);transition:box-shadow .3s}
 header.scrolled{box-shadow:0 8px 30px rgba(0,0,0,.12)}
 .nav-container{width:90%;max-width:1300px;margin:auto;min-height:84px;display:flex;align-items:center;justify-content:space-between;gap:20px}
@@ -37,7 +38,7 @@ nav a:not(.nav-book):hover::after{width:100%}
 nav a:hover{color:var(--green)}
 .nav-book{background:var(--gg);color:var(--dark)!important;padding:12px 20px;border-radius:50px;font-weight:800;box-shadow:0 6px 18px rgba(201,163,74,.45)}
 .menu-toggle{display:none;background:var(--dark);color:#fff;border:0;width:46px;height:46px;border-radius:10px;font-size:26px;cursor:pointer;line-height:1}
-/* hero */
+
 .hero{min-height:100vh;display:flex;align-items:center;padding:150px 9% 140px;color:#fff;background:linear-gradient(100deg,rgba(4,36,20,.92),rgba(4,36,20,.62) 55%,rgba(4,36,20,.25)),url('hero-main.jpg') center/cover}
 .hero-content{max-width:720px}
 .hero-content>*{animation:fadeUp .9s both}
@@ -48,14 +49,14 @@ nav a:hover{color:var(--green)}
 .hero h1 span{background:var(--gg);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .hero p{max-width:520px;line-height:1.9;color:#eee;font-size:15px;margin-bottom:32px}
 .hero-buttons{display:flex;flex-wrap:wrap;gap:14px}
-/* quick info */
+
 .quick-info{position:relative;z-index:5}
 .quick-grid{margin-top:-65px;padding:34px 20px;border-radius:14px;background:linear-gradient(135deg,#0B3821,#145a33);box-shadow:var(--sh);border-top:3px solid var(--gold);display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}
 .quick-item{color:#fff;position:relative}
 .quick-item+.quick-item::before{content:'';position:absolute;left:-10px;top:15%;height:70%;width:1px;background:rgba(255,255,255,.18)}
 .quick-item strong{display:block;font:32px 'Playfair Display',serif;color:var(--gold);margin-bottom:7px}
 .quick-item small{color:#ddd;font-size:11px;letter-spacing:1px}
-/* sections */
+
 .section{padding:100px 0}
 .section-heading{text-align:center;max-width:680px;margin:0 auto 55px}
 .section-heading span{display:inline-block;padding:6px 16px;background:var(--lg);border-radius:50px;color:var(--green);font-size:11px;letter-spacing:4px;font-weight:800}
@@ -71,7 +72,7 @@ nav a:hover{color:var(--green)}
 .two h2,.two h3{font:600 42px 'Playfair Display',serif;color:var(--dark);margin:18px 0}
 .two p{color:var(--muted);line-height:2;font-size:14px;margin-bottom:18px}
 .tag{display:inline-block;padding:12px 20px;background:var(--lg);color:var(--green);font-weight:700;margin:6px 0 24px;border-left:3px solid var(--gold)}
-/* menu */
+
 .menu{background:var(--cream)}
 .menu-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px}
 .menu-card{background:#fff;border-radius:14px;padding:32px 30px;box-shadow:0 8px 30px rgba(0,0,0,.07);border-top:4px solid var(--gold)}
@@ -82,7 +83,7 @@ nav a:hover{color:var(--green)}
 .menu-list li i{flex:1;border-bottom:2px dotted #cfd8d0;transform:translateY(-4px)}
 .menu-list li b{color:var(--green);font-weight:800;white-space:nowrap}
 .menu-note{text-align:center;color:var(--muted);font-size:13px;margin-top:28px}
-/* hire */
+
 .event-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:25px}
 .event-card{height:330px;position:relative;overflow:hidden;border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.12)}
 .event-card img{width:100%;height:100%;object-fit:cover;transition:.5s}
@@ -92,7 +93,7 @@ nav a:hover{color:var(--green)}
 .event-overlay p{color:#eee;font-size:13px;line-height:1.7}
 .hire-note{margin-top:40px;text-align:center}
 .hire-note p{color:var(--muted);font-size:14px;margin-bottom:20px}
-/* rooms */
+
 .rooms{background:var(--lg)}
 .price-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:22px;margin:0 0 20px}
 .price-card{background:linear-gradient(180deg,#fff,var(--lg));padding:30px 20px;border-top:4px solid var(--gold);border-radius:14px;box-shadow:0 8px 26px rgba(0,0,0,.07);transition:transform .3s}
@@ -102,19 +103,19 @@ nav a:hover{color:var(--green)}
 .price-card p{color:var(--muted);font-size:12px;line-height:1.7}
 .room-note{background:var(--dark);color:#fff;padding:22px 25px;line-height:1.8;font-size:13px;border-left:4px solid var(--gold);border-radius:14px}
 .rooms .two p{margin-bottom:22px}
-/* gallery */
+
 .premises-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:25px}
 .premises-item{position:relative;height:280px;overflow:hidden;border-radius:14px}
 .premises-item img{width:100%;height:100%;object-fit:cover;transition:.5s}
 .premises-item:hover img{transform:scale(1.07)}
-/* booking */
+
 .booking{background:linear-gradient(180deg,#fff,var(--lg))}
 .booking-form{max-width:860px;margin:auto;background:#fff;padding:40px;border-radius:16px;box-shadow:var(--sh);border-top:4px solid var(--gold);display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
 .full{grid-column:1/-1}
 .field label{display:block;font-size:11px;font-weight:800;letter-spacing:1px;color:var(--green);margin-bottom:8px;text-transform:uppercase}
 .field input,.field select,.field textarea{width:100%;padding:14px 16px;border:1.5px solid #dfe6e0;border-radius:10px;font:14px 'DM Sans',sans-serif;color:var(--text);background:#fafcfa}
 .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 4px rgba(23,107,56,.12);background:#fff}
-/* contact */
+
 .contact{background:var(--cream)}
 .contact-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
 .contact-card{background:#fff;text-align:center;padding:35px 18px;border-bottom:3px solid var(--gold);border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.07);transition:.3s}
@@ -127,7 +128,7 @@ nav a:hover{color:var(--green)}
 .map-section h3{font:35px 'Playfair Display',serif;color:var(--dark);margin-bottom:15px}
 .map-section p{color:var(--muted);line-height:1.9;margin-bottom:20px;font-size:14px}
 .map-frame{width:100%;height:320px;border:0;border-radius:12px}
-/* footer */
+
 footer{background:radial-gradient(circle at top,#145a33,#0B3821 70%);color:#fff;text-align:center;padding:55px 7% 25px;border-top:3px solid var(--gold)}
 .footer-tag{color:var(--gold);font-size:11px;letter-spacing:4px;margin:12px 0 25px}
 .footer-social{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-bottom:28px}
@@ -140,14 +141,16 @@ footer p{color:#ccc;font-size:12px;line-height:2}
 .whatsapp:hover{transform:scale(1.1)}
 .reveal{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s ease}
 .reveal.show{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.hero-content>*{animation:none}html{scroll-behavior:auto}}
+
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:25px}
 .card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,.08);transition:.3s}
 .card:hover{transform:translateY(-7px)}
-.card img{width:100%;height:250px;object-fit:cover;transition:transform .6s}.card:hover img{transform:scale(1.07)}
+.card img{width:100%;height:250px;object-fit:cover;transition:transform .6s}
+.card:hover img{transform:scale(1.07)}
 .card-content{padding:25px}
 .card-content h3{font:24px 'Playfair Display',serif;color:var(--green);margin-bottom:12px}
 .card-content p{color:var(--muted);font-size:13px;line-height:1.8}
+
 .restaurant-banner{background:linear-gradient(135deg,#0B3821,#176B38);color:#fff;padding:45px;margin-top:50px;display:flex;align-items:center;justify-content:space-between;gap:25px;border-left:5px solid var(--gold);border-radius:14px;box-shadow:var(--sh)}
 .restaurant-banner h3{font:32px 'Playfair Display',serif;margin:12px 0}
 .restaurant-banner p{color:#ddd;font-size:13px;line-height:1.8}
@@ -157,10 +160,12 @@ footer p{color:#ccc;font-size:12px;line-height:2}
 .garden-price small{font:13px 'DM Sans',sans-serif;-webkit-text-fill-color:var(--muted)}
 .premises-item span{position:absolute;left:0;right:0;bottom:0;padding:18px 20px;color:#fff;font:20px 'Playfair Display',serif;background:linear-gradient(transparent,rgba(0,35,15,.9))}
 .entertainment{background:radial-gradient(circle at top right,#145a33,#0B3821 60%)}
-.entertainment .section-heading h2{color:#fff}.entertainment .section-heading p{color:#ccc}
+.entertainment .section-heading h2{color:#fff}
+.entertainment .section-heading p{color:#ccc}
 .entertainment .section-heading span{background:rgba(201,163,74,.15);color:var(--gold)}
 .entertainment .card{background:#12472B;box-shadow:none;border-bottom:2px solid var(--gold)}
-.entertainment .card-content h3{color:var(--gold)}.entertainment .card-content p{color:#ddd}
+.entertainment .card-content h3{color:var(--gold)}
+.entertainment .card-content p{color:#ddd}
 .footer-brand{font:32px 'Playfair Display',serif;color:#fff}
 .footer-social{display:block}
 .footer-social p{color:var(--gold);font-size:11px;letter-spacing:4px;text-transform:uppercase;margin-bottom:14px}
@@ -170,28 +175,52 @@ footer p{color:#ccc;font-size:12px;line-height:2}
 @keyframes pulse{0%{transform:scale(1);opacity:.6}100%{transform:scale(1.8);opacity:0}}
 .wa-tip{position:absolute;right:76px;background:#fff;color:var(--dark);padding:8px 14px;border-radius:8px;font-size:12px;font-weight:700;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.15);opacity:0;transform:translateX(8px);transition:.3s;pointer-events:none}
 .whatsapp:hover .wa-tip{opacity:1;transform:none}
+
+@media(prefers-reduced-motion:reduce){
+.reveal{opacity:1;transform:none;transition:none}
+.hero-content>*{animation:none}
+html{scroll-behavior:auto}
+.whatsapp::before{animation:none}
+}
 @media(max-width:700px){.wa-tip{display:none}}
-@media(prefers-reduced-motion:reduce){.whatsapp::before{animation:none}}
-/* responsive */
 @media(max-width:1000px){
-.nav-container{min-height:76px}.brand-logo{height:56px}.menu-toggle{display:block}
+.nav-container{min-height:76px}
+.brand-logo{height:56px}
+.menu-toggle{display:block}
 nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;padding:10px 6% 24px;background:rgba(255,255,255,.98);box-shadow:0 20px 30px rgba(0,0,0,.15);border-bottom:3px solid var(--gold)}
 nav.open{display:flex}
 nav a{font-size:15px;padding:14px 4px;border-bottom:1px solid #eee}
 nav a::after{display:none!important}
 .nav-book{text-align:center;margin-top:16px;padding:14px;border-bottom:0!important}
-.two{grid-template-columns:1fr;gap:34px}.about-image::before{display:none}
-.contact-grid{grid-template-columns:repeat(2,1fr)}.premises-grid{grid-template-columns:repeat(2,1fr)}.cards{grid-template-columns:repeat(2,1fr)}}
+.two{grid-template-columns:1fr;gap:34px}
+.about-image::before{display:none}
+.contact-grid{grid-template-columns:repeat(2,1fr)}
+.premises-grid{grid-template-columns:repeat(2,1fr)}
+.cards{grid-template-columns:repeat(2,1fr)}
+}
 @media(max-width:700px){
-.hero{padding:140px 7% 120px;min-height:90vh}.hero h1{font-size:50px}
-.section{padding:75px 0}.two img{height:280px}.two h2,.two h3{font-size:34px}
-.quick-grid{grid-template-columns:repeat(2,1fr);margin-top:-50px;gap:26px 10px}.quick-item+.quick-item::before{display:none}
-.menu-grid,.event-grid,.contact-grid,.premises-grid,.map-section,.cards{grid-template-columns:1fr}.restaurant-banner{flex-direction:column;align-items:flex-start;padding:30px 22px}
-.menu-card{padding:26px 20px}.event-card{height:280px}.price-grid{gap:12px}.price-card{padding:22px 13px}.price-card h4{font-size:25px}
-.booking-form{grid-template-columns:1fr;padding:26px 20px;gap:18px}.map-section{padding:20px}.map-frame{height:270px}
-.whatsapp{width:56px;height:56px;right:16px;bottom:16px}}
+.hero{padding:140px 7% 120px;min-height:90vh}
+.hero h1{font-size:50px}
+.section{padding:75px 0}
+.two img{height:280px}
+.two h2,.two h3{font-size:34px}
+.quick-grid{grid-template-columns:repeat(2,1fr);margin-top:-50px;gap:26px 10px}
+.quick-item+.quick-item::before{display:none}
+.menu-grid,.event-grid,.contact-grid,.premises-grid,.map-section,.cards{grid-template-columns:1fr}
+.restaurant-banner{flex-direction:column;align-items:flex-start;padding:30px 22px}
+.menu-card{padding:26px 20px}
+.event-card{height:280px}
+.price-grid{gap:12px}
+.price-card{padding:22px 13px}
+.price-card h4{font-size:25px}
+.booking-form{grid-template-columns:1fr;padding:26px 20px;gap:18px}
+.map-section{padding:20px}
+.map-frame{height:270px}
+.whatsapp{width:56px;height:56px;right:16px;bottom:16px}
+}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -199,7 +228,15 @@ nav a::after{display:none!important}
 <a href="#home"><img src="rosepark-logo.png" alt="Rosepark Gardens" class="brand-logo"></a>
 <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">&#9776;</button>
 <nav>
-<a href="#home">Home</a><a href="#about">About</a><a href="#restaurant">Restaurant</a><a href="#menu">Menu</a><a href="#events">Events</a><a href="#rooms">Rooms</a><a href="#garden">Garden</a><a href="#entertainment">Entertainment</a><a href="#contact">Contact</a>
+<a href="#home">Home</a>
+<a href="#about">About</a>
+<a href="#restaurant">Restaurant</a>
+<a href="#menu">Menu</a>
+<a href="#events">Events</a>
+<a href="#rooms">Rooms</a>
+<a href="#garden">Garden</a>
+<a href="#entertainment">Entertainment</a>
+<a href="#contact">Contact</a>
 <a href="#book" class="nav-book">BOOK NOW</a>
 </nav>
 </div>
@@ -390,16 +427,7 @@ nav a::after{display:none!important}
 <a href="https://www.facebook.com/search/pages/?q=Rosepark%20Gardens%20Kutus" target="_blank" rel="noopener" aria-label="Rosepark Gardens on Facebook"><svg viewBox="0 0 320 512" width="18" height="20" fill="currentColor" aria-hidden="true"><path d="M279.14 288l14.22-92.66h-88.91v-60.13c0-25.35 12.42-50.06 52.24-50.06h40.42V6.26S260.43 0 225.36 0c-73.22 0-121.08 44.38-121.08 124.72v70.62H22.89V288h81.39v224h100.17V288z"/></svg><span>Facebook</span></a>
 </div></div>
 <div class="footer-links">
-<a href="#home">Home</a>
-<a href="#about">About</a>
-<a href="#restaurant">Restaurant</a>
-<a href="#menu">Menu</a>
-<a href="#events">Events</a>
-<a href="#rooms">Rooms</a>
-<a href="#garden">Garden</a>
-<a href="#book">Book</a>
-<a href="#contact">Contact</a>
-<a href="/admin/">Admin Login</a>
+<a href="#home">Home</a><a href="#about">About</a><a href="#restaurant">Restaurant</a><a href="#menu">Menu</a><a href="#events">Events</a><a href="#rooms">Rooms</a><a href="#garden">Garden</a><a href="#book">Book</a><a href="#contact">Contact</a><a href="/admin/">Admin Login</a>
 </div>
 <p>© <span id="yr"></span> Rosepark Gardens &amp; Hotel, Kutus. All rights reserved.</p>
 <p>Website by Alex Murithi, Website Designer</p>
@@ -407,42 +435,359 @@ nav a::after{display:none!important}
 
 <a href="#" class="whatsapp wa-link" data-message="." aria-label="Chat with us on WhatsApp">
 <svg viewBox="0 0 448 512" width="32" height="32" fill="#fff" aria-hidden="true"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>
-<span class="wa-tip">Chat with us</span></a>
+<span class="wa-tip">Chat with us</span>
+</a>
 
 <script>
 var WHATSAPP_NUMBER="254720145237";
 var HELLO="Hello Rosepark Gardens, I wanted to make an inquiry";
-function wa(s){return 'https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent(HELLO+(s&&s!=='.'?' '+s:'.'));}
-document.querySelectorAll('.wa-link').forEach(function(l){l.href=wa(l.getAttribute('data-message'));l.target='_blank';l.rel='noopener';});
+
+function wa(s){
+  return 'https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent(HELLO+(s&&s!=='.'?' '+s:'.'));
+}
+
+document.querySelectorAll('.wa-link').forEach(function(l){
+  l.href=wa(l.getAttribute('data-message'));
+  l.target='_blank';
+  l.rel='noopener';
+});
+
 document.getElementById('yr').textContent=new Date().getFullYear();
 
-/* Menu (later: load from Firestore) */
+/* ORIGINAL MENU */
 var MENU=[
 {t:'Foods',n:'Chicken: wet fry, dry fry, deep fried or roasted. Beef, pork and fish: wet or dry fry.',r:[['Chicken, full',2000],['Chicken, half',1000],['Chicken, quarter',500],['Beef, 1 kg',1100],['Beef, ½ kg',550],['Mbuzi (mutton), 1 kg',1300],['Mbuzi (mutton), ½ kg',650],['Pork, 1 kg',1300],['Pork, ½ kg',750],['Fish',700]]},
-{t:'Accompaniments',n:'Rice: plain, pilau or stir‑fried.',r:[['Chips',200],['Roast potatoes',200],['Sautéed potatoes',200],['Rice',200],['Eggs (2)',100],['Kachumbari',100],['Mukimo',280],['Chapati',100],['Samosa (2)',150],['Mandazi (2)',100],['Plantain',150]]},
+{t:'Accompaniments',n:'Rice: plain, pilau or stir-fried.',r:[['Chips',200],['Roast potatoes',200],['Sautéed potatoes',200],['Rice',200],['Eggs (2)',100],['Kachumbari',100],['Mukimo',280],['Chapati',100],['Samosa (2)',150],['Mandazi (2)',100],['Plantain',150]]},
 {t:'Buffet',n:'Price per person. Includes 3 starches, 2 proteins, 1 vegetable, fruit in season and mineral water.',r:[['10 to 50 guests',500],['51 to 100 guests',450],['101 to 300 guests',350]]},
 {t:'Drinks',n:'All teas and coffees are KSh 100.',r:[['Tea pot',100],['White coffee',100],['Black coffee',100],['Lemon tea',100],['Black tea',100],['Concoction (Dawa)',150]]}
 ];
+
 document.getElementById('menuGrid').innerHTML=MENU.map(function(c){
-return '<div class="menu-card"><h3>'+c.t+'</h3><small>'+c.n+'</small><ul class="menu-list">'+c.r.map(function(x){return '<li><span>'+x[0]+'</span><i></i><b>KSh '+x[1].toLocaleString('en-KE')+'</b></li>';}).join('')+'</ul></div>';}).join('');
+  return '<div class="menu-card"><h3>'+c.t+'</h3><small>'+c.n+'</small><ul class="menu-list">'+c.r.map(function(x){
+    return '<li><span>'+x[0]+'</span><i></i><b>KSh '+x[1].toLocaleString('en-KE')+'</b></li>';
+  }).join('')+'</ul></div>';
+}).join('');
 
-/* Mobile menu */
-var tg=document.querySelector('.menu-toggle'),nv=document.querySelector('nav');
-tg.addEventListener('click',function(){var o=nv.classList.toggle('open');tg.setAttribute('aria-expanded',o);tg.innerHTML=o?'&times;':'&#9776;';});
-nv.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){nv.classList.remove('open');tg.innerHTML='&#9776;';});});
-window.addEventListener('scroll',function(){document.querySelector('header').classList.toggle('scrolled',window.scrollY>40);});
+/* MOBILE MENU */
+var tg=document.querySelector('.menu-toggle');
+var nv=document.querySelector('nav');
 
-/* Reveal on scroll */
-var items=document.querySelectorAll('.section-heading,.menu-card,.card,.restaurant-banner,.event-card,.price-card,.contact-card,.premises-item,.about-image,.two>div,.map-section');
-if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target);}});},{threshold:.12});items.forEach(function(el){el.classList.add('reveal');io.observe(el);});}
+tg.addEventListener('click',function(){
+  var o=nv.classList.toggle('open');
+  tg.setAttribute('aria-expanded',o);
+  tg.innerHTML=o?'&times;':'&#9776;';
+});
 
-/* Booking form -> WhatsApp */
-var bd=document.getElementById('b-date');bd.min=new Date().toISOString().split('T')[0];
+nv.querySelectorAll('a').forEach(function(a){
+  a.addEventListener('click',function(){
+    nv.classList.remove('open');
+    tg.innerHTML='&#9776;';
+    tg.setAttribute('aria-expanded','false');
+  });
+});
+
+window.addEventListener('scroll',function(){
+  document.querySelector('header').classList.toggle('scrolled',window.scrollY>40);
+});
+
+/* REVEAL ON SCROLL */
+var revealItems=document.querySelectorAll('.section-heading,.menu-card,.card,.restaurant-banner,.event-card,.price-card,.contact-card,.premises-item,.about-image,.two>div,.map-section');
+
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        entry.target.classList.add('show');
+        io.unobserve(entry.target);
+      }
+    });
+  },{threshold:.12});
+
+  revealItems.forEach(function(el){
+    el.classList.add('reveal');
+    io.observe(el);
+  });
+}
+
+/* BOOKING FORM -> WHATSAPP */
+var bd=document.getElementById('b-date');
+bd.min=new Date().toISOString().split('T')[0];
+
 document.getElementById('bookingForm').addEventListener('submit',function(e){
-e.preventDefault();
-var v=function(i){return document.getElementById(i).value.trim();};
-var m=HELLO+' about booking '+v('b-service')+'.\nName: '+v('b-name')+'\nPhone: '+v('b-phone')+'\nDate: '+v('b-date')+(v('b-guests')?'\nGuests/Rooms: '+v('b-guests'):'')+(v('b-breakfast')?'\nRoom option: '+v('b-breakfast'):'')+(v('b-message')?'\nMessage: '+v('b-message'):'');
-window.open('https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent(m),'_blank');});
+  e.preventDefault();
+
+  var v=function(i){
+    return document.getElementById(i).value.trim();
+  };
+
+  var m=HELLO+' about booking '+v('b-service')+'.\nName: '+v('b-name')+'\nPhone: '+v('b-phone')+'\nDate: '+v('b-date')+(v('b-guests')?'\nGuests/Rooms: '+v('b-guests'):'')+(v('b-breakfast')?'\nRoom option: '+v('b-breakfast'):'')+(v('b-message')?'\nMessage: '+v('b-message'):'');
+
+  window.open('https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent(m),'_blank');
+});
+
+/* ==========================================
+   ROSEPARK ADMIN CONTENT CONNECTION
+   Reads published content from D1 and R2
+========================================== */
+
+async function loadRoseparkAdminContent(){
+
+  try{
+    const response=await fetch('/api/content',{cache:'no-store'});
+
+    if(!response.ok){
+      throw new Error('Could not load admin content');
+    }
+
+    const data=await response.json();
+    const items=(data.items||[]).filter(function(item){
+      return Number(item.available)===1;
+    });
+
+    const settings=data.settings||{};
+
+    function makeElement(tag,className,text){
+      const el=document.createElement(tag);
+      if(className)el.className=className;
+      if(text!==undefined&&text!==null)el.textContent=text;
+      return el;
+    }
+
+    function makeImage(item){
+      if(!item.image_key)return null;
+
+      const img=makeElement('img');
+      img.src='/api/img/'+encodeURIComponent(item.image_key);
+      img.alt=item.title||'Rosepark Gardens';
+      img.loading='lazy';
+
+      img.onerror=function(){
+        this.style.display='none';
+      };
+
+      return img;
+    }
+
+    function makeCard(item){
+      const card=makeElement('div','card');
+      const img=makeImage(item);
+
+      if(img)card.appendChild(img);
+
+      const content=makeElement('div','card-content');
+      content.appendChild(makeElement('h3','',item.title));
+
+      let description=item.description||'';
+
+      if(item.price!==null&&item.price!==''){
+        description+=(description?' · ':'')+
+          'KSh '+Number(item.price).toLocaleString('en-KE');
+      }
+
+      content.appendChild(makeElement('p','',description));
+      card.appendChild(content);
+
+      return card;
+    }
+
+    function makeEventCard(item){
+      const card=makeElement('div','event-card');
+      const img=makeImage(item);
+
+      if(img)card.appendChild(img);
+
+      const overlay=makeElement('div','event-overlay');
+      overlay.appendChild(makeElement('span','','ROSEPARK GARDENS'));
+      overlay.appendChild(makeElement('h3','',item.title));
+      overlay.appendChild(makeElement('p','',item.description||''));
+
+      if(item.event_date){
+        overlay.appendChild(makeElement('p','','Date: '+item.event_date));
+      }
+
+      card.appendChild(overlay);
+      return card;
+    }
+
+    function makeGalleryItem(item){
+      const card=makeElement('div','premises-item');
+      const img=makeImage(item);
+
+      if(img)card.appendChild(img);
+
+      card.appendChild(makeElement('span','',item.title));
+      return card;
+    }
+
+    function appendCards(parent,list){
+      if(!parent||!list.length)return;
+
+      const wrapper=makeElement('div','cards');
+      wrapper.style.marginTop='30px';
+
+      list.forEach(function(item){
+        wrapper.appendChild(makeCard(item));
+      });
+
+      parent.appendChild(wrapper);
+    }
+
+    /* FOOD ITEMS */
+    const foods=items.filter(function(item){
+      return item.category==='food';
+    });
+
+    if(foods.length){
+
+      const restaurantGrid=document.querySelector('#restaurant .cards');
+      appendCards(restaurantGrid,foods);
+
+      const menuGrid=document.getElementById('menuGrid');
+      const groups={};
+
+      foods.forEach(function(item){
+        const group=item.subcategory||'Foods';
+
+        if(!groups[group])groups[group]=[];
+
+        groups[group].push(item);
+      });
+
+      Object.keys(groups).forEach(function(group){
+
+        const menuCard=makeElement('div','menu-card');
+        menuCard.appendChild(makeElement('h3','',group));
+        menuCard.appendChild(makeElement('small','','Available at Rosepark Gardens'));
+
+        const list=makeElement('ul','menu-list');
+
+        groups[group].forEach(function(item){
+
+          const row=makeElement('li');
+          row.appendChild(makeElement('span','',item.title));
+          row.appendChild(makeElement('i'));
+
+          const price=item.price!==null&&item.price!==''
+            ?'KSh '+Number(item.price).toLocaleString('en-KE')
+            :'Enquire';
+
+          row.appendChild(makeElement('b','',price));
+          list.appendChild(row);
+        });
+
+        menuCard.appendChild(list);
+        menuGrid.appendChild(menuCard);
+      });
+    }
+
+    /* ROOMS */
+    const rooms=items.filter(function(item){
+      return item.category==='room';
+    });
+
+    if(rooms.length){
+      appendCards(document.querySelector('#rooms .container'),rooms);
+    }
+
+    /* EVENTS */
+    const events=items.filter(function(item){
+      return item.category==='event';
+    });
+
+    const eventGrid=document.querySelector('#events .event-grid');
+
+    if(eventGrid){
+      events.forEach(function(item){
+        eventGrid.appendChild(makeEventCard(item));
+      });
+    }
+
+    /* GARDEN */
+    const gardens=items.filter(function(item){
+      return item.category==='garden';
+    });
+
+    if(gardens.length){
+      appendCards(document.querySelector('#garden .container'),gardens);
+    }
+
+    /* GALLERY */
+    const gallery=items.filter(function(item){
+      return item.category==='gallery';
+    });
+
+    const galleryGrid=document.querySelector('#premises .premises-grid');
+
+    if(galleryGrid){
+      gallery.forEach(function(item){
+        galleryGrid.appendChild(makeGalleryItem(item));
+      });
+    }
+
+    /* CONTACT SETTINGS */
+    if(settings.phone){
+
+      const phone=String(settings.phone).trim();
+      const digits=phone.replace(/\D/g,'');
+      let international=digits;
+
+      if(digits.startsWith('0')){
+        international='254'+digits.slice(1);
+      }else if(digits.startsWith('7')){
+        international='254'+digits;
+      }
+
+      const phoneLink=document.querySelector('.contact-card a[href^="tel:"]');
+
+      if(phoneLink){
+        phoneLink.href='tel:+'+international;
+        phoneLink.previousElementSibling.textContent=phone;
+      }
+
+      if(international){
+        WHATSAPP_NUMBER=international;
+
+        document.querySelectorAll('.wa-link').forEach(function(link){
+          link.href=wa(link.getAttribute('data-message'));
+        });
+      }
+    }
+
+    if(settings.email){
+
+      const emailLink=document.querySelector('.contact-card a[href^="mailto:"]');
+
+      if(emailLink){
+        emailLink.href='mailto:'+settings.email;
+        emailLink.previousElementSibling.textContent=settings.email;
+      }
+    }
+
+    if(settings.address){
+
+      const locationLink=document.querySelector('.contact-card a[href="#map"]');
+
+      if(locationLink){
+        locationLink.previousElementSibling.textContent=settings.address;
+      }
+
+      const mapDescription=document.querySelector('#map > div p');
+
+      if(mapDescription){
+        mapDescription.textContent=settings.address;
+      }
+    }
+
+    console.log('Rosepark admin content loaded.');
+
+  }catch(error){
+    console.error('Rosepark content connection:',error);
+  }
+}
+
+/* LOAD ADMIN CONTENT */
+loadRoseparkAdminContent();
+
 </script>
 </body>
 </html>
