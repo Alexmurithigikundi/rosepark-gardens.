@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Rosepark Admin</title>
+<style>
+:root {
+  --green:#176b38;
+  --dark:#0b3821;
+  --light:#eaf3eb;
+  --gold:#c9a34a;
+  --text:#243329;
+  --muted:#68756c;
+  --white:#fff;
+  --red:#b42318;
+}
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  background:#f3f6f3;
+  color:var(--text);
+  font-family:Arial,sans-serif;
+}
+header {
+  background:var(--dark);
+  color:white;
+  padding:18px 5%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+}
+header h1 { margin:0; font-size:20px; }
+header span { color:#e5c879; font-size:12px; }
+main {
+  width:min(100% - 28px,900px);
+  margin:28px auto;
+}
+.panel {
+  background:white;
+  border-radius:13px;
+  padding:22px;
+  margin-bottom:20px;
+  box-shadow:0 3px 15px #122b1810;
+}
+h2 { margin:0 0 16px; color:var(--dark); font-size:20px; }
+label {
+  display:block;
+  font-size:13px;
+  font-weight:bold;
+  margin:13px 0 6px;
+}
+input,select,textarea {
+  width:100%;
+  border:1px solid #d6ded7;
+  border-radius:8px;
+  padding:12px;
+  font:inherit;
+  background:white;
+}
+textarea { min-height:85px; resize:vertical; }
+button {
+  border:0;
+  border-radius:8px;
+  padding:12px 17px;
+  background:var(--green);
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+  margin-top:14px;
+}
+button:hover { filter:brightness(.92); }
+button.secondary { background:#65736a; }
+button.danger { background:var(--red); }
+.hidden { display:none !important; }
+.note { color:var(--muted); font-size:13px; line-height:1.5; }
+.status {
+  margin-top:12px;
+  padding:11px;
+  border-radius:8px;
+  background:var(--light);
+  font-size:13px;
+  overflow-wrap:anywhere;
+}
+.status.error { background:#fff0ef; color:var(--red); }
+.status.success { background:#eaf7ed; color:var(--green); }
+.item {
+  border:1px solid #e1e8e2;
+  border-radius:10px;
+  padding:13px;
+  margin:12px 0;
+  display:flex;
+  gap:14px;
+  align-items:center;
+}
+.item img {
+  width:86px;
+  height:76px;
+  object-fit:cover;
+  border-radius:7px;
+  background:#edf1ed;
+}
+.item-info { flex:1; min-width:0; }
+.item-info strong { display:block; overflow-wrap:anywhere; }
+.item-info small { color:var(--muted); }
+.item-actions { display:flex; gap:6px; flex-wrap:wrap; }
+.item-actions button { margin:0; padding:9px 11px; font-size:12px; }
+.grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+@media(max-width:600px) {
+  .grid { grid-template-columns:1fr; }
+  .item { align-items:flex-start; flex-wrap:wrap; }
+  .item-actions { width:100%; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Rosepark Gardens</h1>
+    <span>WEBSITE ADMINISTRATION</span>
+  </div>
+  <button id="logoutBtn" class="secondary hidden">Log out</button>
+</header>
+
+<main>
+
+<section id="loginPanel" class="panel">
+  <h2>Administrator Login</h2>
+  <p class="note">Sign in using the administrator email and password configured in Cloudflare.</p>
+
+  <form id="loginForm">
+    <label for="email">Admin email</label>
+    <input id="email" type="email" autocomplete="username" required>
+
+    <label for="password">Password</label>
+    <input id="password" type="password" autocomplete="current-password" required>
+
+    <button type="submit">Log in</button>
+  </form>
+
+  <div id="loginStatus" class="status hidden"></div>
+</section>
+
+<section id="dashboard" class="hidden">
+
+  <div class="panel">
+    <h2>Website Dashboard</h2>
+    <p class="note">Add and manage rooms, food, events, garden offers and gallery items. Uploaded photos are stored in Cloudflare R2.</p>
+    <div id="mainStatus" class="status hidden"></div>
+  </div>
+
+  <div class="panel">
+    <h2 id="formTitle">Add Website Item</h2>
+
+    <form id="itemForm">
+      <input type="hidden" id="itemId">
+      <input type="hidden" id="imageKey">
+
+      <div class="grid">
+        <div>
+          <label for="category">Category</label>
+          <select id="category" required>
+            <option value="room">Rooms / Accommodation</option>
+            <option value="food">Food / Restaurant</option>
+            <option value="event">Events / Conference</option>
+            <option value="garden">Garden</option>
+            <option value="gallery">Gallery</option>
+          </select>
+        </div>
+
+        <div id="subcategoryWrap">
+          <label for="subcategory">Food section</label>
+          <select id="subcategory">
+            <option value="">Choose section</option>
+            <option>Foods</option>
+            <option>Accompaniments</option>
+            <option>Buffet</option>
+            <option>Drinks</option>
+          </select>
+        </div>
+      </div>
+
+      <label for="title">Item name / title</label>
+      <input id="title" maxlength="120" required placeholder="Example: Executive Room">
+
+      <label for="description">Description</label>
+      <textarea id="description" maxlength="1000" placeholder="Enter details about this item"></textarea>
+
+      <div class="grid">
+        <div>
+          <label for="price">Price (KSh) — optional</label>
+          <input id="price" type="number" min="0" step="1" placeholder="Example: 2000">
+        </div>
+        <div>
+          <label for="eventDate">Event date — optional</label>
+          <input id="eventDate" type="date">
+        </div>
+      </div>
+
+      <label for="photo">Upload photo (JPG, PNG or WebP, maximum 5 MB)</label>
+      <input id="photo" type="file" accept="image/jpeg,image/png,image/webp">
+
+      <p class="note">Choose a photo if you want to add one or replace the existing photo. If you are editing an item and leave this empty, its current photo will remain.</p>
+
+      <label>
+        <input id="available" type="checkbox" checked style="width:auto">
+        Available / show this item
+      </label>
+
+      <button id="saveBtn" type="submit">Save Item</button>
+      <button id="cancelEditBtn" type="button" class="secondary hidden">Cancel Edit</button>
+    </form>
+  </div>
+
+  <div class="panel">
+    <h2>Website Items</h2>
+    <p class="note">Edit or delete existing items below.</p>
+    <div id="itemsList">Loading items...</div>
+  </div>
+
+  <div class="panel">
+    <h2>Contact Details</h2>
+    <form id="settingsForm">
+      <label for="phone">Phone / WhatsApp</label>
+      <input id="phone" type="text" placeholder="0720145237">
+
+      <label for="contactEmail">Email</label>
+      <input id="contactEmail" type="email" placeholder="example@email.com">
+
+      <label for="address">Business address</label>
+      <textarea id="address"></textarea>
+
+      <button type="submit">Save Contact Details</button>
+    </form>
+  </div>
+
+</section>
+</main>
+
+<script>
+const API = "/api/";
+const headers = { "X-Requested-With": "rosepark" };
+
+const $ = id => document.getElementById(id);
+
+async function api(path, options = {}) {
+  const response = await fetch(API + path, {
+    credentials: "same-origin",
+    ...options,
+    headers: {
+      ...(options.body instanceof FormData ? {} : {
+        "Content-Type": "application/json"
+      }),
+      ...(options.headers || {})
+    }
+  });
+
+  const data = await response.json().catch(() => ({}));
+
+  if (!response.ok) {
+    throw new Error(data.error || "Request failed");
+  }
+
+  return data;
+}
+
+function showStatus(id, message, error = false) {
+  const box = $(id);
+  box.textContent = message;
+  box.classList.remove("hidden", "error", "success");
+  box.classList.add(error ? "error" : "success");
+}
+
+function clearStatus(id) {
+  $(id).classList.add("hidden");
+}
+
+function showDashboard() {
+  $("loginPanel").classList.add("hidden");
+  $("dashboard").classList.remove("hidden");
+  $("logoutBtn").classList.remove("hidden");
+  loadItems();
+  loadSettings();
+}
+
+function showLogin() {
+  $("dashboard").classList.add("hidden");
+  $("logoutBtn").classList.add("hidden");
+  $("loginPanel").classList.remove("hidden");
+}
+
+async function checkLogin() {
+  try {
+    const result = await api("me");
+    if (result.admin) showDashboard();
+    else showLogin();
+  } catch {
+    showLogin();
+  }
+}
+
+$("loginForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  clearStatus("loginStatus");
+
+  try {
+    await api("login", {
+      method: "POST",
+      body: JSON.stringify({
+        email: $("email").value.trim(),
+        password: $("password").value
+      })
+    });
+
+    $("password").value = "";
+    showDashboard();
+  } catch (error) {
+    showStatus("loginStatus", error.message, true);
+  }
+});
+
+$("logoutBtn").addEventListener("click", async () => {
+  try {
+    await api("logout", { method: "POST" });
+  } finally {
+    showLogin();
+  }
+});
+
+$("category").addEventListener("change", () => {
+  $("subcategoryWrap").style.display =
+    $("category").value === "food" ? "block" : "none";
+});
+
+function imageUrl(key) {
+  return key ? API + "img/" + encodeURIComponent(key) : "";
+}
+
+async function loadItems() {
+  $("itemsList").textContent = "Loading items...";
+
+  try {
+    const data = await api("content");
+    const items = data.items || [];
+
+    if (!items.length) {
+      $("itemsList").textContent = "No items have been added yet.";
+      return;
+    }
+
+    $("itemsList").innerHTML = "";
+
+    items.forEach(item => {
+      const row = document.createElement("div");
+      row.className = "item";
+
+      const img = document.createElement("img");
+      img.alt = item.title || "Website image";
+      img.src = imageUrl(item.image_key);
+      img.onerror = () => { img.style.visibility = "hidden"; };
+
+      const info = document.createElement("div");
+      info.className = "item-info";
+
+      const title = document.createElement("strong");
+      title.textContent = item.title;
+
+      const details = document.createElement("small");
+      details.textContent =
+        item.category + " · " +
+        (item.available ? "Available" : "Hidden") +
+        (item.price != null ? " · KSh " + item.price : "");
+
+      info.append(title, details);
+
+      const actions = document.createElement("div");
+      actions.className = "item-actions";
+
+      const edit = document.createElement("button");
+      edit.type = "button";
+      edit.textContent = "Edit";
+      edit.addEventListener("click", () => editItem(item));
+
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.className = "danger";
+      remove.textContent = "Delete";
+      remove.addEventListener("click", () => deleteItem(item.id));
+
+      actions.append(edit, remove);
+      row.append(img, info, actions);
+      $("itemsList").append(row);
+    });
+  } catch (error) {
+    $("itemsList").textContent = error.message;
+  }
+}
+
+function editItem(item) {
+  $("itemId").value = item.id;
+  $("imageKey").value = item.image_key || "";
+  $("category").value = item.category;
+  $("category").dispatchEvent(new Event("change"));
+  $("subcategory").value = item.subcategory || "";
+  $("title").value = item.title || "";
+  $("description").value = item.description || "";
+  $("price").value = item.price ?? "";
+  $("eventDate").value = item.event_date || "";
+  $("available").checked = !!item.available;
+  $("photo").value = "";
+
+  $("formTitle").textContent = "Edit Website Item";
+  $("saveBtn").textContent = "Update Item";
+  $("cancelEditBtn").classList.remove("hidden");
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function resetItemForm() {
+  $("itemForm").reset();
+  $("itemId").value = "";
+  $("imageKey").value = "";
+  $("available").checked = true;
+  $("formTitle").textContent = "Add Website Item";
+  $("saveBtn").textContent = "Save Item";
+  $("cancelEditBtn").classList.add("hidden");
+  $("category").dispatchEvent(new Event("change"));
+}
+
+$("cancelEditBtn").addEventListener("click", resetItemForm);
+
+$("itemForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  $("saveBtn").disabled = true;
+  $("saveBtn").textContent = "Saving...";
+
+  try {
+    let imageKey = $("imageKey").value;
+
+    const file = $("photo").files[0];
+
+    if (file) {
+      const form = new FormData();
+      form.append("file", file);
+
+      const uploaded = await api("upload", {
+        method: "POST",
+        headers,
+        body: form
+      });
+
+      imageKey = uploaded.key;
+    }
+
+    const body = {
+      category: $("category").value,
+      subcategory: $("subcategory").value,
+      title: $("title").value.trim(),
+      description: $("description").value.trim(),
+      price: $("price").value,
+      event_date: $("eventDate").value,
+      available: $("available").checked,
+      image_key: imageKey || null
+    };
+
+    const id = $("itemId").value;
+    const path = id ? "items/" + id : "items";
+
+    await api(path, {
+      method: id ? "PUT" : "POST",
+      headers,
+      body: JSON.stringify(body)
+    });
+
+    showStatus("mainStatus", "Item saved successfully.");
+    resetItemForm();
+    await loadItems();
+
+  } catch (error) {
+    showStatus("mainStatus", error.message, true);
+  } finally {
+    $("saveBtn").disabled = false;
+    $("saveBtn").textContent =
+      $("itemId").value ? "Update Item" : "Save Item";
+  }
+});
+
+async function deleteItem(id) {
+  if (!confirm("Delete this item permanently?")) return;
+
+  try {
+    await api("items/" + id, {
+      method: "DELETE",
+      headers,
+      body: JSON.stringify({})
+    });
+
+    showStatus("mainStatus", "Item deleted.");
+    await loadItems();
+  } catch (error) {
+    showStatus("mainStatus", error.message, true);
+  }
+}
+
+async function loadSettings() {
+  try {
+    const data = await api("content");
+    const settings = data.settings || {};
+
+    $("phone").value = settings.phone || "";
+    $("contactEmail").value = settings.email || "";
+    $("address").value = settings.address || "";
+  } catch (error) {
+    showStatus("mainStatus", error.message, true);
+  }
+}
+
+$("settingsForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  try {
+    await api("settings", {
+      method: "PUT",
+      headers,
+      body: JSON.stringify({
+        phone: $("phone").value.trim(),
+        email: $("contactEmail").value.trim(),
+        address: $("address").value.trim()
+      })
+    });
+
+    showStatus("mainStatus", "Contact details saved.");
+  } catch (error) {
+    showStatus("mainStatus", error.message, true);
+  }
+});
+
+$("category").dispatchEvent(new Event("change"));
+checkLogin();
+</script>
+</body>
+</html>
