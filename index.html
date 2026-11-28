@@ -74,7 +74,82 @@ nav a:hover{color:var(--green)}
 .tag{display:inline-block;padding:12px 20px;background:var(--lg);color:var(--green);font-weight:700;margin:6px 0 24px;border-left:3px solid var(--gold)}
 
 .menu{background:var(--cream)}
-.menu-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px}
+
+.menu {
+    background: var(--cream);
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 28px;
+    max-width: 850px;
+    margin: auto;
+}
+
+.menu-card {
+    background: transparent;
+    border-radius: 0;
+    padding: 20px 0;
+    box-shadow: none;
+    border-top: 1px solid #dfe6e0;
+}
+
+.menu-card h3 {
+    font: 600 25px 'Playfair Display', serif;
+    color: var(--green);
+    margin-bottom: 8px;
+}
+
+.menu-card small {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+    margin-bottom: 15px;
+}
+
+.menu-list {
+    list-style: none;
+}
+
+.menu-list li {
+    display: flex;
+    align-items: baseline;
+    gap: 9px;
+    padding: 11px 0;
+    font-size: 15px;
+    border-bottom: 1px dotted #d5ddd6;
+}
+
+.menu-list li i {
+    flex: 1;
+    border-bottom: 1px dotted #aab5aa;
+    min-width: 10px;
+    transform: translateY(-4px);
+}
+
+.menu-list li b {
+    color: var(--green);
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.menu-list li span {
+    overflow-wrap: anywhere;
+}
+
+@media(max-width:480px) {
+    .menu-card h3 {
+        font-size: 22px;
+    }
+
+    .menu-list li {
+        font-size: 13px;
+        gap: 6px;
+    }
+}
+
 .menu-card{background:#fff;border-radius:14px;padding:32px 30px;box-shadow:0 8px 30px rgba(0,0,0,.07);border-top:4px solid var(--gold)}
 .menu-card h3{font:600 26px 'Playfair Display',serif;color:var(--green);margin-bottom:6px}
 .menu-card small{display:block;color:var(--muted);font-size:12px;line-height:1.6;margin-bottom:12px}
